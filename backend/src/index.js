@@ -159,6 +159,7 @@ app.use('/api/inpi',         strictLimit, require('./routes/inpi'));
 app.use('/api/documents',    require('./routes/documents'));
 app.use('/api/questionnaire',require('./routes/questionnaire'));
 app.use('/api/admin',        require('./routes/admin'));
+app.use('/api/blog',         require('./routes/blog'));
 
 app.get('/health', (req, res) => res.json({ status: 'ok', env: process.env.NODE_ENV }));
 
