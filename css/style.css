@@ -499,6 +499,9 @@ footer {
   flex-wrap: wrap;
   gap: 12px;
 }
+.footer-socials { display: inline-flex; gap: 12px; align-items: center; }
+.footer-socials a { color: var(--text-muted); transition: color var(--transition); }
+.footer-socials a:hover { color: #818cf8; }
 
 /* ===== PRICING ===== */
 .pricing-page { padding-top: var(--nav-height); }
