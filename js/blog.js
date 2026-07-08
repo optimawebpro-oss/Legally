@@ -78,13 +78,36 @@
     document.getElementById('article-meta').textContent = 'Publié le ' + formatDate(article.createdAt);
     document.getElementById('article-body').innerHTML = article.content;
     if (isAdmin) document.getElementById('article-admin').classList.add('visible');
+    injectArticleSchema(article);
     window.scrollTo(0, 0);
+  }
+
+  function injectArticleSchema(article) {
+    var el = document.getElementById('article-schema');
+    if (el) el.remove();
+    var script = document.createElement('script');
+    script.type = 'application/ld+json';
+    script.id = 'article-schema';
+    script.textContent = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      'headline': article.title,
+      'description': article.excerpt || '',
+      'datePublished': article.createdAt,
+      'dateModified': article.updatedAt || article.createdAt,
+      'author': { '@type': 'Person', 'name': 'Mattéo LICINA' },
+      'publisher': { '@type': 'Organization', 'name': 'Apogée', 'logo': { '@type': 'ImageObject', 'url': 'https://apogeeael.com/img/favicon.png' } },
+      'mainEntityOfPage': 'https://apogeeael.com/blog.html'
+    });
+    document.head.appendChild(script);
   }
 
   function showList() {
     document.getElementById('blog-article-view').style.display = 'none';
     document.getElementById('blog-list-view').style.display = 'block';
     document.getElementById('article-admin').classList.remove('visible');
+    var el = document.getElementById('article-schema');
+    if (el) el.remove();
     currentArticle = null;
     loadArticles();
   }
