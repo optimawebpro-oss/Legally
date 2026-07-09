@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://apogeeael.com/sitemap.xml
